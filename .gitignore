@@ -5,6 +5,8 @@ node_modules/
 /coverage/
 /.nyc_output/
 *.tsbuildinfo
+__pycache__/
+*.py[cod]
 
 # Environment variables (keep placeholder examples shareable)
 .env

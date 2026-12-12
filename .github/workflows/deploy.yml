@@ -31,6 +31,8 @@ jobs:
         uses: actions/checkout@v7
       - name: Check public image metadata and local files
         run: npm run check:public-assets
+      - name: Test photo cleanup and Git protection
+        run: npm run test:public-assets
       - name: Build and check the website
         uses: withastro/action@v6
         with:

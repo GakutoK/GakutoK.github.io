@@ -7,6 +7,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check:public-assets": "python3 scripts/check-public-assets.py",
+    "sanitize:public-assets": "python3 scripts/check-public-assets.py --sanitize",
+    "setup:git-hooks": "node scripts/install-git-hooks.mjs",
+    "prepare": "node scripts/install-git-hooks.mjs",
+    "test:public-assets": "python3 -m unittest discover -s tests -p 'test_public_assets.py'",
     "test:i18n": "astro build && node --experimental-strip-types --test tests/i18n.test.mjs tests/i18n-pages.test.mjs",
     "test:sakura": "node --experimental-strip-types --test tests/sakura.test.mjs",
     "astro": "astro"
