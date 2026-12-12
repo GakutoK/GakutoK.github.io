@@ -1,0 +1,44 @@
+# Generated files and dependencies
+/dist/
+/.astro/
+node_modules/
+/coverage/
+/.nyc_output/
+*.tsbuildinfo
+
+# Environment variables (keep placeholder examples shareable)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs, caches, and local scratch files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+/.cache/
+/.npm/
+/tmp/
+/temp/
+
+# Local deployment state
+/.vercel/
+/.local-artifacts/
+*.textClipping
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+
+# Personal editor state; retain the existing shared VS Code configuration
+.idea/
+.history/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+*.swp
+*.swo
+*~

@@ -1,0 +1,23 @@
+[
+  {
+    "title": "HAPPI PRINT",
+    "category": [
+      "HARDWARE"
+    ],
+    "date": "2025.12.06",
+    "tags": [
+      "MATSURI",
+      "Auto Fusion",
+      "3D Print"
+    ],
+    "description": "祭りの法被をキーホルダー化。要望に合わせてデザイン等変更が可能です。",
+    "image": "/works/matsuri.png",
+    "imageWidth": 804,
+    "imageHeight": 1004,
+    "slug": "happi-print",
+    "imageAlt": "3Dプリントで制作した法被のキーホルダー",
+    "imageKind": "制作物",
+    "venue": "Personal Project",
+    "year": "2025"
+  }
+]

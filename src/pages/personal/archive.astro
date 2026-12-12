@@ -1,0 +1,10 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
+import personal from '../../data/personal.json';
+---
+
+<Layout title="個人制作のアーカイブ | PRIVATE GARAGE">
+    <a href="/personal" class="inline-flex min-h-11 items-center text-sm text-stone-400 hover:text-white underline underline-offset-4">PRIVATE GARAGEに戻る</a>
+    <ProjectGallery entries={personal} galleryId="private-archives" heading="個人制作のアーカイブ" eyebrow="PERSONAL PROJECTS" basePath="/personal/projects" showFilters={false} layout="showcase" />
+</Layout>

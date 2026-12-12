@@ -1,0 +1,53 @@
+name: Publish portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://${{ github.repository_owner }}.github.io
+    steps:
+      - name: Check the publication URL
+        shell: bash
+        run: |
+          expected="${GITHUB_REPOSITORY_OWNER}/${GITHUB_REPOSITORY_OWNER}.github.io"
+          if [[ "${GITHUB_REPOSITORY,,}" != "${expected,,}" ]]; then
+            echo 'Create a repository named USERNAME.github.io for this portfolio.'
+            echo 'The current links and images are configured for a site at the domain root.'
+            exit 1
+          fi
+      - name: Check out the portfolio
+        uses: actions/checkout@v7
+      - name: Check public image metadata and local files
+        run: npm run check:public-assets
+      - name: Build and check the website
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+          package-manager: npm
+          build-cmd: npm run test:i18n && npm run test:sakura
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - name: Publish the website
+        id: publication
+        uses: actions/deploy-pages@v5

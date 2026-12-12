@@ -1,0 +1,9 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" fill="#0A0A0B"/>
+  <ellipse cx="425" cy="82" rx="260" ry="210" fill="#FF2E2E" fill-opacity="0.12"/>
+  <rect x="36" y="36" width="440" height="440" rx="66" fill="#121213" stroke="#2A2A2B" stroke-width="4"/>
+  <circle cx="78" cy="78" r="11" fill="#FF4A4A"/>
+  <text x="256" y="278" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="160" font-weight="900" fill="#F8F8F8" letter-spacing="-10">GK</text>
+  <rect x="82" y="332" width="7" height="68" rx="3.5" fill="#FF4A4A"/>
+  <text x="276" y="386" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="48" font-weight="900" fill="#BEBEBE" letter-spacing="2">KAIHOTSU</text>
+</svg>

@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import life from '../../data/life.json';
+
+const photos = life.photos;
+---
+
+<Layout title="Photo Archives | G.KAIHOTSU">
+    
+    <section class="pt-10 mb-20">
+        <a href="/personal" class="inline-flex items-center gap-2 text-xs font-bold text-stone-500 hover:text-[#ef4444] mb-8 transition-colors font-mono tracking-widest">
+            <span>←</span> BACK TO DASHBOARD
+        </a>
+
+        <div class="flex items-end gap-4 mb-12">
+            <h2 class="text-4xl font-heavy text-white tracking-tight">
+                PHOTO ARCHIVES
+            </h2>
+            <span class="bg-[#1c1917] text-stone-400 border border-[#333] px-3 py-1 rounded-full text-xs font-mono font-bold mb-1">
+                {photos.length} SHOTS
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {photos.map((photo) => (
+                <div class="bg-[#111] p-4 rounded-xl border border-[#222] shadow-lg hover:border-[#ef4444] transition-all group">
+                    
+                    <div class={`aspect-[3/4] ${photo.color} bg-opacity-10 rounded-lg mb-4 overflow-hidden relative flex items-center justify-center border border-[#333]`}>
+                        {photo.image ? (
+                            <img
+                                src={photo.image}
+                                alt={photo.caption}
+                                class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                        ) : (
+                            <span class="text-[#333] font-heavy text-4xl opacity-50 group-hover:scale-110 transition-transform">IMG</span>
+                        )}
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                        
+                        <div class="absolute top-2 right-2 bg-black/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-[#ef4444] font-mono border border-[#333]">
+                            {photo.date}
+                        </div>
+                    </div>
+
+                    <div class="px-1 mb-1">
+                        <h4 class="text-sm font-bold text-white group-hover:text-[#ef4444] transition-colors">{photo.caption}</h4>
+                        <div class="flex items-center gap-2 text-xs text-stone-500 mt-2 font-mono">
+                            <span class="w-1.5 h-1.5 bg-[#ef4444] rounded-full"></span>
+                            {photo.location}
+                        </div>
+                    </div>
+                    
+                    <p class="text-xs text-stone-400 mt-4 pt-3 border-t border-[#222] font-medium leading-relaxed italic">
+                        "{photo.comment}"
+                    </p>
+                </div>
+            ))}
+        </div>
+
+    </section>
+
+</Layout>

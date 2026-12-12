@@ -1,0 +1,13 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import personal from '../../../data/personal.json';
+export function getStaticPaths() {
+    return personal.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.title} | PRIVATE GARAGE`} description={project.description}>
+    <ProjectDetail project={project} isPrivate />
+</Layout>

@@ -1,0 +1,23 @@
+{
+  "name": "final-portfolio",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:public-assets": "python3 scripts/check-public-assets.py",
+    "test:i18n": "astro build && node --experimental-strip-types --test tests/i18n.test.mjs tests/i18n-pages.test.mjs",
+    "test:sakura": "node --experimental-strip-types --test tests/sakura.test.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.22",
+    "parse5": "^7.3.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.1"
+  }
+}

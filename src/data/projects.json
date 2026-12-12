@@ -1,0 +1,80 @@
+[
+  {
+    "title": "重度肢体不自由者向け 顔で家電を操作 顔リモ",
+    "category": [
+      "支援インターフェース"
+    ],
+    "tags": [
+      "顔面スイッチ",
+      "個人適合",
+      "環境制御"
+    ],
+    "description": "個人に適合した顔面スイッチを用いる環境制御システムを開発。iPadで操作できる環境制御アプリなど、生活を支えるインターフェースに取り組んでいます。",
+    "url": "https://researchmap.jp/gakutokaihotsu/presentations/54873450",
+    "additionalSource": "https://researchmap.jp/gakutokaihotsu/presentations/52266102",
+    "slug": "face-switch",
+    "image": "/research/kaoremo.jpg",
+    "imageAlt": "顔の動きと機器の操作をつなぐ研究イメージ図",
+    "imageKind": "研究イメージ",
+    "venue": "第40回リハ工学カンファレンスin神戸 / 兵庫県難病医療ネットワーク支援協議会神経難病部会研修会 2026 / 全国脊髄損傷者連合会兵庫県支部講演会2026",
+    "year": "",
+    "relatedPublications": [
+      "54873450",
+      "52266102",
+
+      "exhibition-face-switch-hcr-2026",
+      "exhibition-face-switch-kobe-messe-2026",
+      "exhibition-face-switch-barrier-free-2026"
+    ]
+  },
+  {
+    "title": "大画面視覚探索課題中の手先運動を用いた認知機能評価",
+    "category": [
+      "動作解析"
+    ],
+    "tags": [
+      "MCI",
+      "視覚探索",
+      "モーションキャプチャ"
+    ],
+    "description": "大画面に投影した視覚探索課題中の上肢・手先運動を計測。運動学的な特徴から、軽度認知障害（MCI）のスクリーニングにつながる評価手法を研究しています。",
+    "url": "https://researchmap.jp/gakutokaihotsu/research_projects/47641386",
+    "slug": "cognitive-motion",
+    "image": "/research/MultiGReT.jpg",
+    "imageAlt": "大型スクリーンと深度カメラによる実際の計測装置・課題の構成",
+    "imageKind": "実機・装置図",
+    "venue": "インタラクション2026 / 第68回日本老年医学会学術集会 / SI2023",
+    "year": "",
+    "relatedPublications": [
+      "52357940",
+      "53965422",
+      "52613415",
+      "特許第7770609号",
+      "24K15063"
+    ],
+    "paperUrl": "https://www.interaction-ipsj.org/proceedings/2026/data/pdf/1P85.pdf"
+  },
+  {
+    "title": "側方リーチ動作中の関節運動学パラメータを用いた身体的フレイル分類",
+    "category": [
+      "動作解析"
+    ],
+    "tags": [
+      "フレイル",
+      "リーチ動作",
+      "関節運動学"
+    ],
+    "description": "側方リーチ動作中の関節運動学パラメータを用いた身体的フレイル分類に取り組んでいます。動作を定量的に捉え、身体機能の評価に役立てる研究です。",
+    "url": "https://researchmap.jp/gakutokaihotsu/presentations/51580164",
+    "slug": "frailty-reach",
+    "image": "/research/reach.jpg",
+    "imageAlt": "側方に手を伸ばす動作と関節位置を表す研究イメージ図",
+    "imageKind": "研究イメージ",
+    "venue": "第12回日本サルコペニア・フレイル学会大会",
+    "year": "",
+    "relatedPublications": [
+      "51580164",
+      "特許第7714105号"
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "photos": [
+    {
+      "caption": "Higashiyama",
+      "date": "2026.10.14",
+      "location": "Himeji, Japan",
+      "color": "",
+      "comment": "灘のけんか祭り 東山大鳴らし",
+      "image": "/photo/DSC02778.JPG"
+    },
+    {
+      "caption": "Sweety Toto",
+      "date": "2026.10.13",
+      "location": "Home, Japan",
+      "color": "bg-blue-100",
+      "comment": "可愛いトトちゃん",
+      "image": "/photo/DSC02954.JPG"
+    },
+    {
+      "caption": "Myeongdong",
+      "date": "2026.6.26",
+      "location": "Myeongdong Soeul, South Korea",
+      "color": "bg-orange-100",
+      "comment": "明洞の夜",
+      "image": "/photo/IMG_2313.jpg"
+    },
+    {
+      "caption": "Queenstown",
+      "date": "2026.2.22",
+      "location": "Queenstown, Newzealand",
+      "color": "bg-orange-100",
+      "comment": "クイーンズランド展望台からの景色",
+      "image": "/photo/IMG_1688.jpg"
+    },
+    {
+      "caption": "Queenstown view",
+      "date": "2026.2.22",
+      "location": "Queenstown, Newzealand",
+      "color": "bg-orange-100",
+      "comment": "クイーンズランドバックに",
+      "image": "/photo/IMG_1646.jpg"
+    },
+    {
+      "caption": "lake tekapo",
+      "date": "2026.2.21",
+      "location": "lake tekapo, Newzealand",
+      "color": "bg-orange-100",
+      "comment": "テカポ湖の星空と教会",
+      "image": "/photo/IMG_1939.jpg"
+    },
+    {
+      "caption": "Aoraki / Mount Cook",
+      "date": "2026.2.21",
+      "location": "Mount Cook Hooker valley, Newzealand",
+      "color": "bg-orange-100",
+      "comment": "フッカーバレーでの吊り橋と奥にそびえるマウントクック",
+      "image": "/photo/DSC00263.JPG"
+    },
+    {
+      "caption": "Sea turtle",
+      "date": "2026.2.19",
+      "location": "Green Island, Australia",
+      "color": "bg-blue-100",
+      "comment": "グリーン島での思い出",
+      "image": "/photo/IMG_1174.jpg"
+    }
+  ]
+}

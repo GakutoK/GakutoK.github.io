@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import personal from '../data/personal.json';
+import life from '../data/life.json';
+const latestPhoto = life.photos[0];
+---
+
+<Layout title="Private Garage | G.KAIHOTSU" description="私の個人制作と写真の記録。研究の外でつくったものを紹介します。">
+    <section class="private-garage" aria-labelledby="private-title">
+        <header class="private-intro">
+            <h1 id="private-title" class="font-heavy">PRIVATE<br><span>GARAGE</span></h1>
+            <p>個人制作と、写真の記録。</p>
+        </header>
+        <div class="private-content">
+            <ProjectGallery entries={personal} galleryId="private-projects" heading="個人プロジェクト" eyebrow="PERSONAL PROJECTS" basePath="/personal/projects" showFilters={false} layout="showcase" />
+            <section class="private-photos" aria-labelledby="photos-title">
+                <div class="photos-heading"><p>PHOTO ARCHIVES</p><h2 id="photos-title">写真</h2></div>
+                <a class="photo-card" href="/personal/photos">
+                    {latestPhoto?.image && <img src={latestPhoto.image} alt={latestPhoto.caption} loading="lazy" />}
+                    <div class="photo-overlay"><p class="photo-count">{life.photos.length} SHOTS</p><h3>{latestPhoto?.caption ?? 'PHOTO ARCHIVES'}</h3><p>{latestPhoto?.location ?? '写真を見る'}</p><span>写真の記録を見る</span></div>
+                </a>
+            </section>
+        </div>
+    </section>
+</Layout>
+
+<style>
+    .private-intro { margin-bottom: 3.5rem; }
+    .private-intro h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -.03em; }
+    .private-intro h1 span { color: #ef4444; }
+    .private-intro > p { color: #b6a9b2; font-size: 1rem; margin-top: 1.25rem; }
+    .private-content { --project-card-height: 32rem; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: 2rem; }
+    .private-content :global(project-gallery) { margin-block: 0; }
+    .photos-heading { padding-bottom: 1.5rem; }
+    .photos-heading > p { color: #f77777; font: 800 .875rem 'JetBrains Mono', monospace; letter-spacing: .08em; margin-bottom: .75rem; }
+    .photos-heading h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 900; line-height: 1.4; }
+    .photo-card { display: block; position: relative; height: var(--project-card-height); overflow: hidden; border: 1px solid #3c3339; border-radius: 1rem; background: #121114; }
+    .photo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 350ms; }
+    .photo-card:hover img { scale: 1.035; }
+    .photo-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: end; align-items: start; padding: 1.5rem; background: linear-gradient(transparent 25%, #090609ed); }
+    .photo-count { font: 800 .875rem 'JetBrains Mono', monospace; color: #f99898; margin-bottom: .75rem; }
+    .photo-overlay h3 { color: white; font-size: 1.5rem; font-weight: 800; margin-bottom: .5rem; }
+    .photo-overlay > p:not(.photo-count) { color: #d2c7cf; font-size: .875rem; line-height: 1.8; }
+    .photo-overlay > span { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; color: #eee3eb; text-decoration: underline; text-underline-offset: 5px; margin-top: .75rem; }
+    @media (max-width: 800px) { .private-content { grid-template-columns: 1fr; gap: 3rem; } .private-intro { margin-bottom: 2.5rem; } }
+    @media (prefers-reduced-motion: reduce) { .photo-card img { transition: none; } }
+</style>

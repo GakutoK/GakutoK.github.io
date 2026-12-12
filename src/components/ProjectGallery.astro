@@ -1,0 +1,166 @@
+---
+import researchProjects from '../data/projects.json';
+import publications from '../data/publications.json';
+interface ProjectCard {
+    slug: string;
+    title: string;
+    category: string[];
+    image: string;
+    imageWidth?: number;
+    imageHeight?: number;
+    description?: string;
+    imageAlt: string;
+    imageKind: string;
+    venue: string;
+    year: string;
+    relatedPublications?: string[];
+}
+interface Props {
+    entries?: ProjectCard[];
+    galleryId?: string;
+    heading?: string;
+    eyebrow?: string;
+    basePath?: string;
+    showFilters?: boolean;
+    layout?: 'cards' | 'showcase';
+}
+const {
+    entries: projects = researchProjects,
+    galleryId = 'research',
+    heading = '研究プロジェクト',
+    eyebrow = 'RESEARCH PROJECTS',
+    basePath = '/projects',
+    showFilters = true,
+    layout = 'cards',
+} = Astro.props;
+const categories = ['すべて', ...new Set(projects.flatMap(project => project.category))];
+const projectCards = projects.map(project => ({
+    ...project,
+    patents: publications.filter(item => item.category === 'Patents' && project.relatedPublications?.includes(item.id)),
+    exhibitions: publications.filter(item => item.category === 'Exhibition' && project.relatedPublications?.includes(item.id)),
+}));
+---
+
+<project-gallery id={galleryId} class:list={['project-gallery', { 'showcase-gallery': layout === 'showcase' }]} aria-labelledby={`${galleryId}-title`}>
+    <div class="projects-heading"><div><p class="eyebrow">{eyebrow}</p><h2 id={`${galleryId}-title`}>{heading}</h2></div><p class="project-count" data-project-count>{projects.length} PROJECT{projects.length === 1 ? '' : 'S'}</p></div>
+    {showFilters && <div class="project-filters" role="group" aria-label="プロジェクトのカテゴリ">
+        {categories.map((category, index) => <button type="button" data-project-filter={category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>)}
+    </div>}
+    <div class:list={['project-grid', { 'single-project': projects.length === 1, 'without-filters': !showFilters }]}>
+        {projectCards.map(project => (
+            <article class:list={['project-card', { 'showcase-card': layout === 'showcase' }]} style={`--image-ratio: ${(project.imageWidth ?? 800) / (project.imageHeight ?? 500)}`} data-project-card data-categories={JSON.stringify(project.category)}>
+                <a href={`${basePath}/${project.slug}/`} class="project-card-link">
+                    <div class:list={['project-thumbnail', { 'is-diagram': project.image.endsWith('.svg') }]}>
+                        <img src={project.image} alt={project.imageAlt} width={project.imageWidth ?? 800} height={project.imageHeight ?? 500} loading="lazy" />
+                        {project.imageKind === '研究イメージ' && <span class="image-kind">研究イメージ</span>}
+                    </div>
+                    <div class="project-card-copy">
+                        <h3>{project.title}</h3>
+                        <p class="project-venue"><span class="project-venue-name">{project.venue.split(/\s+\/\s+|\r?\n/).map(venue => <span>{venue.trim()}</span>)}</span><span class="project-year">{project.year}</span></p>
+                        {project.patents.length > 0 && <div class="project-exhibitions project-patents">
+                            <p class="project-exhibition-label">特許</p>
+                            <ul>{project.patents.map(item => <li><span>{'shortTitle' in item ? item.shortTitle : item.title}</span><span class="project-patent-id">{item.id}</span></li>)}</ul>
+                        </div>}
+                        {project.exhibitions.length > 0 && <div class="project-exhibitions">
+                            <p class="project-exhibition-label">展示</p>
+                            <ul>{project.exhibitions.map(item => <li>{item.venue}</li>)}</ul>
+                        </div>}
+                        {layout === 'showcase' && project.description && <p class="project-description">{project.description}</p>}
+                        <ul class="project-tags" aria-label="カテゴリ">{project.category.map(category => <li>{category}</li>)}</ul>
+                    </div>
+                </a>
+            </article>
+        ))}
+    </div>
+    <p class="sr-only" aria-live="polite" data-filter-result data-i18n-ignore></p>
+</project-gallery>
+
+<script>
+    import { translateText } from '../i18n/translate';
+    class ProjectGallery extends HTMLElement {
+        private cleanup?: AbortController;
+        connectedCallback() {
+            this.cleanup?.abort();
+            this.cleanup = new AbortController();
+            const { signal } = this.cleanup;
+            const buttons = this.querySelectorAll<HTMLButtonElement>('[data-project-filter]');
+            const cards = Array.from(this.querySelectorAll<HTMLElement>('[data-project-card]'));
+            const count = this.querySelector<HTMLElement>('[data-project-count]')!;
+            const result = this.querySelector<HTMLElement>('[data-filter-result]')!;
+            const announce = () => {
+                const selected = this.querySelector<HTMLButtonElement>('[data-project-filter][aria-pressed="true"]')?.dataset.projectFilter || 'すべて';
+                const visible = cards.filter(card => !card.hidden).length;
+                result.textContent = translateText(`${selected}：${visible}件のプロジェクトを表示`, document.documentElement.lang === 'en' ? 'en' : 'ja');
+            };
+            buttons.forEach(button => button.addEventListener('click', () => {
+                const selected = button.dataset.projectFilter!;
+                buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+                let visible = 0;
+                cards.forEach(card => {
+                    const categories: string[] = JSON.parse(card.dataset.categories!);
+                    card.hidden = selected !== 'すべて' && !categories.includes(selected);
+                    if (!card.hidden) visible++;
+                });
+                count.textContent = `${visible} PROJECT${visible === 1 ? '' : 'S'}`;
+                announce();
+            }, { signal }));
+            document.addEventListener('portfolio:language-change', () => { if (result.textContent) announce(); }, { signal });
+        }
+        disconnectedCallback() { this.cleanup?.abort(); }
+    }
+    if (!customElements.get('project-gallery')) customElements.define('project-gallery', ProjectGallery);
+</script>
+
+<style>
+    .project-gallery { display: block; scroll-margin-top: 2.5rem; margin-block: 5rem; }
+    .projects-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
+    .eyebrow { font: 800 .875rem 'JetBrains Mono', monospace; color: #f77777; letter-spacing: .08em; margin-bottom: .75rem; }
+    .projects-heading h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 900; letter-spacing: -.025em; line-height: 1.4; }
+    .project-count { font: 400 .875rem 'JetBrains Mono', monospace; color: #b4a9af; }
+    .project-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-block: 2.5rem; }
+    .project-filters button { min-height: 44px; padding: .65rem 1.3rem; border: 1px solid #423940; border-radius: 999px; font-size: .875rem; color: #c8bec4; background: #151216; transition: color 160ms, border-color 160ms, background 160ms; }
+    .project-filters button:hover { border-color: #fa7a7a; color: white; }
+    .project-filters button[aria-pressed='true'] { background: #ef4444; border-color: #ef4444; color: white; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .project-grid.without-filters { margin-top: 1.5rem; }
+    .project-card { display: flex; min-width: 0; height: var(--project-card-height, 32rem); border: 1px solid #3c3339; border-radius: 1rem; background: #121114; overflow: hidden; transition: border-color 180ms, translate 180ms; }
+    .project-card:not(.showcase-card) { height: auto; min-height: var(--project-card-height, 32rem); }
+    .project-card[hidden] { display: none; }
+    .project-card:hover { border-color: #ac555f; translate: 0 -4px; }
+    .project-card-link { display: flex; flex-direction: column; width: 100%; }
+    .project-thumbnail { position: relative; height: 12rem; flex-shrink: 0; background: #232024; overflow: hidden; }
+    .project-thumbnail img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .project-thumbnail.is-diagram img { background: #15171b; }
+    .image-kind { position: absolute; right: .5rem; bottom: .5rem; color: #c8bec4; background: #0b090bcc; padding: .2rem .5rem; border-radius: .25rem; font-size: .75rem; }
+    .project-card-copy { display: flex; flex: 1; min-height: 0; flex-direction: column; align-items: start; padding: 1.25rem; }
+    .project-card h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 1rem; font-weight: 800; line-height: 1.8; color: #f3edf0; }
+    .project-venue { font-size: .875rem; line-height: 1.8; color: #fa8b8b; margin-block: 1rem 1.5rem; }
+    .project-venue-name { display: block; overflow-wrap: anywhere; }
+    .project-venue-name > span { display: block; }
+    .project-venue-name > span + span { margin-top: .4rem; }
+    .project-year { display: block; font-family: 'JetBrains Mono', monospace; margin-top: .25rem; }
+    .project-exhibitions { width: 100%; border-top: 1px solid #3c3339; padding-top: .75rem; margin-bottom: 1.5rem; }
+    .project-exhibition-label { color: #fa8b8b; font-size: .75rem; font-weight: 800; margin-bottom: .5rem; }
+    .project-exhibitions ul { display: grid; gap: .5rem; }
+    .project-exhibitions li { color: #c8bec4; font-size: .8125rem; line-height: 1.8; overflow-wrap: anywhere; }
+    .project-patent-id { display: block; color: #ac9fa8; font-size: .75rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
+    .project-tags li { font-size: .8125rem; color: #c1b5bd; border: 1px solid #443940; padding: .25rem .65rem; border-radius: 999px; background: #1b171c; }
+    .showcase-gallery { container-type: inline-size; }
+    .showcase-gallery .project-grid { grid-template-columns: 1fr; }
+    .showcase-card .project-card-link { display: grid; grid-template-columns: minmax(0, min(60%, calc((var(--project-card-height, 32rem) - 2px) * var(--image-ratio)))) minmax(0, 1fr); }
+    .showcase-card .project-thumbnail { height: 100%; }
+    .showcase-card .project-card-copy { padding: 1.5rem; }
+    .project-description { color: #bfb3bc; font-size: .9375rem; line-height: 1.9; margin-bottom: 1.5rem; }
+    @container (max-width: 40rem) {
+        .showcase-card { height: auto; }
+        .showcase-card .project-card-link { grid-template-columns: minmax(0, 1fr); }
+        .showcase-card .project-thumbnail { height: auto; }
+        .showcase-card .project-thumbnail img { height: auto; }
+        .showcase-card .project-tags { margin-top: .5rem; }
+    }
+    @media (max-width: 1100px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .project-grid { grid-template-columns: 1fr; } .project-filters { justify-content: start; gap: .5rem; margin-block: 1.5rem; } .project-filters button { padding-inline: 1rem; } .project-gallery { margin-block: 3.5rem; } }
+    .project-grid.single-project { grid-template-columns: 1fr; }
+    @media (prefers-reduced-motion: reduce) { .project-card, .project-filters button { transition: none; } }
+</style>

@@ -1,0 +1,139 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { fade } from 'astro:transitions';
+
+interface Props { 
+    title: string;
+    description?: string;
+}
+
+const { title, description = '開發学人のポートフォリオ。福祉・支援技術に関する研究開発、研究業績、経歴を紹介します。' } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isPrivate = pathname === '/personal' || pathname.startsWith('/personal/');
+---
+
+<!doctype html>
+<html lang="ja" translate="no" class="scroll-smooth" transition:animate="none">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+        <meta name="google" content="notranslate" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+        
+        <ClientRouter />
+	</head>
+	<body class="bg-[#050505] text-white font-sans antialiased relative overflow-x-hidden selection:bg-[#ef4444] selection:text-white">
+        
+        <div class="fixed inset-0 z-[-1] opacity-[0.15]" 
+             style="background-image: radial-gradient(#333 1px, transparent 1px); background-size: 24px 24px;">
+        </div>
+
+        <div class="fixed top-[-10%] right-[-10%] w-[60vw] h-[60vw] bg-[#ef4444] rounded-full blur-[120px] opacity-[0.1] pointer-events-none z-[-2]"></div>
+        
+        <div class="fixed bottom-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-[#2563eb] rounded-full blur-[120px] opacity-[0.05] pointer-events-none z-[-2]"></div>
+
+        <div class="max-w-7xl mx-auto px-6 py-10 md:py-16 relative z-10">
+            
+            <header class="flex justify-between items-center gap-4 mb-12 md:mb-20" transition:animate="none">
+                <a href="/" class="font-black text-lg sm:text-xl tracking-tighter hover:text-[#ef4444] transition-colors shrink-0">
+                    G.KAIHOTSU
+                </a>
+                <div class="header-controls">
+                <nav class="section-switch font-mono" aria-label="メインナビゲーション" data-private={String(isPrivate)}>
+                    <a href="/" class:list={["section-switch-link", { "is-active": !isPrivate }]} aria-current={pathname === '/' ? 'page' : undefined}>HOME</a>
+                    <a href="/personal" class:list={["section-switch-link", { "is-active": isPrivate }]} aria-current={pathname === '/personal' ? 'page' : undefined}>PRIVATE</a>
+                </nav>
+                <div class="language-switch" role="group" aria-label="言語切り替え">
+                    <button type="button" data-language-option="ja" lang="ja" aria-label="日本語で表示" aria-pressed="true">日本語</button>
+                    <button type="button" data-language-option="en" lang="en" aria-label="View in English" aria-pressed="false">EN</button>
+                </div>
+                </div>
+            </header>
+            
+            <main transition:name="page-content" transition:animate={fade({ duration: '180ms' })}>
+		        <slot />
+            </main>
+        </div>
+
+	</body>
+</html>
+
+<script>
+    import '../i18n/client';
+</script>
+
+<style is:global>
+    /* 基本はZen角ゴシック */
+	body { font-family: 'Zen Kaku Gothic New', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    
+    /* インパクト用フォント */
+    .font-heavy { font-family: 'Dela Gothic One', sans-serif; }
+
+    .header-controls { display: flex; align-items: center; justify-content: end; flex-wrap: wrap; gap: .75rem 1.25rem; }
+    .language-switch { display: inline-flex; gap: .25rem; flex-shrink: 0; }
+    .language-switch button { min-height: 44px; min-width: 44px; padding: .4rem .65rem; border-radius: .5rem; color: #9e929a; font-size: .875rem; font-weight: 700; }
+    .language-switch button[aria-pressed='true'] { background: #252024; color: white; }
+    .language-switch button:hover { color: #ff9999; }
+    .language-switch button:focus-visible { outline: 2px solid #ef4444; outline-offset: 2px; }
+    html[lang='en'] .hero-introduction { max-width: 27rem; }
+    html[lang='en'] .project-card h3 { line-height: 1.55; }
+    @media (max-width: 420px) { .header-controls { gap: .5rem; } .language-switch { width: 100%; justify-content: end; } }
+
+    .section-switch {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: clamp(9.5rem, 30vw, 12.5rem);
+        flex-shrink: 0;
+        padding: 4px;
+        border: 1px solid #333;
+        border-radius: 999px;
+        background: #111;
+    }
+
+    .section-switch::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 4px auto 4px 4px;
+        width: calc((100% - 8px) / 2);
+        border-radius: inherit;
+        background: #ef4444;
+        transition: transform 180ms ease;
+    }
+
+    .section-switch[data-private="true"]::before { transform: translateX(100%); }
+
+    .section-switch-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        border-radius: 999px;
+        color: #a8a29e;
+        font-size: 0.875rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        transition: color 160ms ease;
+    }
+
+    .section-switch-link:hover,
+    .section-switch-link.is-active { color: white; }
+
+    a:focus-visible { outline: 2px solid #ef4444; outline-offset: 4px; }
+    .section-switch-link:focus-visible { outline-color: white; outline-offset: -3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .section-switch::before, .section-switch-link { transition: none; }
+    }
+</style>
