@@ -16,7 +16,7 @@ const contactEmail = profile.email.trim();
             <p class="hero-name">{profile.name}</p>
             <p class="hero-introduction">テクノロジーの力で、使う人がワクワクする体験やものづくりを目指しています。主な関心領域はIoT・XR・HCIです。</p>
             <div class="hero-affiliation"><p>{profile.affiliation}</p><p>{profile.department} / {profile.role}</p></div>
-            <div class="hero-links"><a class="primary-link" href="#research">プロジェクトを見る</a><a class="text-link" href={profile.researchmap}>researchmap</a>{contactEmail && <a class="text-link" href={`mailto:${contactEmail}`}>Email</a>}</div>
+            <div class="hero-links"><a class="primary-link" href="#research">プロジェクトを見る</a><a class="text-link" href={profile.researchmap}>researchmap</a><a class="text-link" href={profile.github}>GitHub</a>{contactEmail && <a class="text-link" href={`mailto:${contactEmail}`}>Email</a>}</div>
         </div>
         <PortraitFestival />
     </section>
