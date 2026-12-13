@@ -3,13 +3,15 @@ name: Publish portfolio
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: portfolio-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -38,10 +40,11 @@ jobs:
         with:
           node-version: 24
           package-manager: npm
-          build-cmd: npm run test:i18n && npm run test:sakura
+          build-cmd: npm audit --audit-level=high && npm run test:i18n && npm run test:sakura
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
