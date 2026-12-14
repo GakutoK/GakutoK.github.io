@@ -14,7 +14,7 @@ const contactEmail = profile.email.trim();
             <p class="eyebrow">RESEARCH / ENGINEERING / MAKING</p>
             <h1 id="hero-title">Gakuto Kaihotsu</h1>
             <p class="hero-name">{profile.name}</p>
-            <p class="hero-introduction">テクノロジーの力で、使う人がワクワクする体験やものづくりを目指しています。主な関心領域はIoT・XR・HCIです。</p>
+            <p class="hero-introduction">テクノロジーの力で、使う人がワクワクする体験やものづくりを目指しています。IoTやHCIに関心があり、現在は福祉・リハビリテーションに関わる研究開発に取り組んでいます。現場のニーズや使う人の声を起点に、暮らしの中の「できること」や「やってみたい」を広げる技術をつくっていきたいと考えています。</p>
             <div class="hero-affiliation"><p>{profile.affiliation}</p><p>{profile.department} / {profile.role}</p></div>
             <div class="hero-links"><a class="primary-link" href="#research">プロジェクトを見る</a><a class="text-link" href={profile.researchmap}>researchmap</a><a class="text-link" href={profile.github}>GitHub</a>{contactEmail && <a class="text-link" href={`mailto:${contactEmail}`}>Email</a>}</div>
         </div>
